@@ -3,8 +3,7 @@ import {
   Home, 
   Zap, 
   Settings, 
-  Package,
-  X 
+  Package
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
@@ -101,12 +100,6 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
       {/* Mobile Sidebar */}
       <Sheet open={isOpen} onOpenChange={onClose}>
         <SheetContent side="left" className="w-64 p-0">
-          <div className="flex items-center justify-between p-4">
-            <span className="font-semibold">Menu</span>
-            <Button variant="ghost" size="icon" onClick={onClose}>
-              <X className="h-4 w-4" />
-            </Button>
-          </div>
           <SidebarContent />
         </SheetContent>
       </Sheet>
