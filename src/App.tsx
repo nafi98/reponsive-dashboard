@@ -1,6 +1,10 @@
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom'
 import { Login, Register, AuthGuard } from './pages/auth'
-import Dashboard from './pages/Dashboard'
+import DashboardLayout from './layouts/DashboardLayout'
+import Dashboard from './pages/dashboard/Dashboard'
+import MonsterType from './pages/monster-type/MonsterType'
+import BaseType from './pages/base-type/BaseType'
+import Monster from './pages/monster/Monster'
 
 function App() {
   return (
@@ -10,15 +14,20 @@ function App() {
         <Route path="/auth/login" element={<Login />} />
         <Route path="/auth/register" element={<Register />} />
         
-        {/* Protected routes */}
+        {/* Protected dashboard routes */}
         <Route 
           path="/dashboard" 
           element={
             <AuthGuard requireAuth={true}>
-              <Dashboard />
+              <DashboardLayout />
             </AuthGuard>
-          } 
-        />
+          }
+        >
+          <Route index element={<Dashboard />} />
+          <Route path="monster-type" element={<MonsterType />} />
+          <Route path="base-type" element={<BaseType />} />
+          <Route path="monster" element={<Monster />} />
+        </Route>
         
         {/* Default redirects */}
         <Route path="/" element={<Navigate to="/dashboard" replace />} />
