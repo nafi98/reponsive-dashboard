@@ -306,7 +306,127 @@ export const useApiData = () => {
 }
 ```
 
-### 7. **Testing During Development with shadcn/ui Focus**
+### 7. **Responsive Data Display Patterns** 📱💻
+**CRITICAL: Always implement responsive data display using shadcn/ui Table for desktop/tablet and Card for mobile**
+
+**Responsive Breakpoint Strategy:**
+- **Mobile (default)**: Use Card components for individual data items
+- **Tablet & Desktop (md:)**: Use Table components for tabular data display
+- **Responsive Classes**: `hidden md:table`, `md:hidden`, `md:table-cell`
+
+**Implementation Pattern:**
+```typescript
+// 1. Import required shadcn/ui components
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+
+interface DataItem {
+  id: string
+  name: string
+  status: string
+  email: string
+  // ... other properties
+}
+
+interface ResponsiveDataListProps {
+  data: DataItem[]
+  onEdit?: (item: DataItem) => void
+  onDelete?: (item: DataItem) => void
+}
+
+export function ResponsiveDataList({ data, onEdit, onDelete }: ResponsiveDataListProps) {
+  return (
+    <div className="space-y-4">
+      {/* Desktop/Tablet Table View */}
+      <div className="hidden md:block">
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Name</TableHead>
+              <TableHead>Email</TableHead>
+              <TableHead>Status</TableHead>
+              <TableHead className="text-right">Actions</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {data.map((item) => (
+              <TableRow key={item.id}>
+                <TableCell className="font-medium">{item.name}</TableCell>
+                <TableCell>{item.email}</TableCell>
+                <TableCell>
+                  <Badge variant={item.status === 'active' ? 'default' : 'secondary'}>
+                    {item.status}
+                  </Badge>
+                </TableCell>
+                <TableCell className="text-right space-x-2">
+                  <Button variant="outline" size="sm" onClick={() => onEdit?.(item)}>
+                    Edit
+                  </Button>
+                  <Button variant="destructive" size="sm" onClick={() => onDelete?.(item)}>
+                    Delete
+                  </Button>
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </div>
+
+      {/* Mobile Card View */}
+      <div className="md:hidden space-y-4">
+        {data.map((item) => (
+          <Card key={item.id}>
+            <CardHeader className="pb-3">
+              <div className="flex items-center justify-between">
+                <CardTitle className="text-lg">{item.name}</CardTitle>
+                <Badge variant={item.status === 'active' ? 'default' : 'secondary'}>
+                  {item.status}
+                </Badge>
+              </div>
+              <CardDescription>{item.email}</CardDescription>
+            </CardHeader>
+            <CardContent className="pt-0">
+              <div className="flex gap-2">
+                <Button variant="outline" size="sm" onClick={() => onEdit?.(item)}>
+                  Edit
+                </Button>
+                <Button variant="destructive" size="sm" onClick={() => onDelete?.(item)}>
+                  Delete
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+    </div>
+  )
+}
+```
+
+**Key Responsive Classes:**
+- `hidden md:block` - Hide on mobile, show on tablet/desktop
+- `md:hidden` - Show on mobile, hide on tablet/desktop  
+- `md:table-cell` - Table cell behavior on tablet/desktop
+- `space-y-4` - Consistent spacing between cards on mobile
+
+**Accessibility Benefits:**
+- Table structure provides screen reader navigation on desktop
+- Card structure provides clear content grouping on mobile
+- Proper heading hierarchy maintained across breakpoints
+- Keyboard navigation works consistently
+
+**Testing Checklist:**
+- [ ] Verify table displays correctly on desktop (1024px+)
+- [ ] Verify table displays correctly on tablet (768px+)
+- [ ] Verify cards display correctly on mobile (<768px)
+- [ ] Test responsive transitions when resizing browser
+- [ ] Verify all interactive elements work on both layouts
+- [ ] Test keyboard navigation on both table and card layouts
+- [ ] Verify screen reader accessibility on both layouts
+
+### 8. **Testing During Development with shadcn/ui Focus**
 - Test each component individually as you build it *(catches issues early and ensures each piece works)*
 - **Test shadcn component integration and accessibility** *(ensures proper component interaction)*
 - Verify TypeScript compilation frequently *(prevents type errors from accumulating)*

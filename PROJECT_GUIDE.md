@@ -59,6 +59,56 @@
 - Use shadcn/ui components, patterns, and design tokens consistently
 - Follow shadcn/ui's accessibility standards and responsive patterns
 
+### **📱💻 Responsive Data Display Standards**
+**CRITICAL: Use Table for desktop/tablet, Card for mobile when displaying data lists**
+
+**Implementation Rule:**
+- **Desktop/Tablet (md: breakpoint and up)**: Use shadcn/ui Table components
+- **Mobile (default/sm)**: Use shadcn/ui Card components for each data item
+- **Hide/Show Pattern**: `hidden md:block` (table) and `md:hidden` (cards)
+
+**Required Components:**
+```typescript
+// Always import these for responsive data displays
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+```
+
+**Responsive Layout Pattern:**
+```typescript
+<div className="space-y-4">
+  {/* Desktop/Tablet Table View */}
+  <div className="hidden md:block">
+    <Table>
+      {/* Table implementation */}
+    </Table>
+  </div>
+  
+  {/* Mobile Card View */}
+  <div className="md:hidden space-y-4">
+    {data.map((item) => (
+      <Card key={item.id}>
+        {/* Card implementation */}
+      </Card>
+    ))}
+  </div>
+</div>
+```
+
+**Key Responsive Classes:**
+- `hidden md:block` - Hide on mobile, show on tablet/desktop
+- `md:hidden` - Show on mobile, hide on tablet/desktop
+- `space-y-4` - Consistent spacing between cards
+- `md:table-cell` - Table cell behavior on larger screens
+
+**Testing Requirements:**
+- Verify table displays on desktop (1024px+) and tablet (768px+)
+- Verify cards display on mobile (<768px)
+- Test responsive transitions when resizing browser
+- Ensure all interactive elements work in both layouts
+
 ### Before Starting Any Feature:
 1. **Review Task History & Get Approval:**
    ```
