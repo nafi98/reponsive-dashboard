@@ -6,7 +6,29 @@
 - **Routing**: React Router v6
 - **API Client**: Axios
 - **Forms**: React Hook Form + Zod validation
-- **🎨 UI Framework**: shadcn/ui (PRIMARY - Always prioritize over custom components)
+- **🎨 ### **📋 Deci📜 **Task History Context:**
+- **Previous Related Work:** [Reference relevant completed tasks]
+- **Established Patterns:** [Patterns from previous tasks to maintain]
+- **Architectural Consistency:** [How this fits with existing architecture]
+
+📋 **PROJECT_GUIDE.md Review:**
+- **Tech Stack Alignment:** [How this task aligns with React 18 + TypeScript + Vite + shadcn/ui]
+- **Quality Gates:** [Relevant quality requirements for this task]
+- **Development Patterns:** [Applicable coding standards and patterns]
+- **Documentation Requirements:** [Any documentation needs for this task]
+
+🧠 **Technical Decision:**emplate**
+```
+📜 **Task History Context:**
+- **Previous Related Work:** [Reference relevant completed tasks]
+- **Established Patterns:** [Patterns from previous tasks to maintain]
+- **Architectural Consistency:** [How this fits with existing architecture]
+
+📋 **PROJECT_GUIDE.md Review:**
+- **Tech Stack Alignment:** [How this task aligns with React 18 + TypeScript + Vite + shadcn/ui]
+- **Quality Gates:** [Relevant quality requirements for this task]
+- **Development Patterns:** [Applicable coding standards and patterns]
+- **Documentation Requirements:** [Any documentation needs for this task]mework**: shadcn/ui (PRIMARY - Always prioritize over custom components)
 
 ## 🎨 shadcn/ui Priority Guidelines
 
