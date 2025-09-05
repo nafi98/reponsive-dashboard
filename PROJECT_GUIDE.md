@@ -305,13 +305,13 @@ For every technical decision:
 ## Task Breakdown Template
 
 ```markdown
-# Feature: [FEATURE_NAME]_[DATE]
+# Feature: [FEATURE_NAME]
 
 **Assigned to**: AI Assistant  
 **Created**: [DATE]  
-**Status**: In Progress  
-**Estimated Complexity**: [Low/Medium/High]  
-**Dependencies**: [List any dependencies]
+**Status**: ⏳ In Progress / ✅ Completed / ❌ Failed  
+**Estimated Complexity**: Low / Medium / High  
+**Dependencies**: [List any dependencies or "None"]
 
 ## Feature Description
 [Detailed description of what needs to be built]

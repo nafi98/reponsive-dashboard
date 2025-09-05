@@ -10,7 +10,7 @@ import type {
 } from '../types'
 
 // Base API configuration
-const API_BASE_URL = 'https://pokedex.nafifurqon.com'
+const API_BASE_URL = import.meta.env.DEV ? '/api' : 'https://pokedex.nafifurqon.com'
 
 // Create axios instance
 const apiClient = axios.create({

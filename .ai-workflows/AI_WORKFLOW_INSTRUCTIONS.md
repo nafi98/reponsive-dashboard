@@ -71,9 +71,35 @@ This document provides step-by-step instructions for AI assistants to develop fe
 
 ### 2. **Analyze and Present Understanding** 🧠
 - Read `PROJECT_GUIDE.md` for current project standards
-- Review the task breakdown file in `/docs/tasks/[FEATURE_NAME]_[DATE].md` if it exists
+- Review the task breakdown file in `/docs/tasks/YYYYMMDD_HHMMSS_[FEATURE_NAME].md` if it exists
 - **Present your understanding of the requirements to the user**
 - **Explain your proposed approach and reasoning**
+
+### 📋 **Task Documentation Requirements**
+All task files MUST include these mandatory sections:
+
+**Task File Naming Convention:**
+- Format: `YYYYMMDD_HHMMSS_[FEATURE_NAME].md`
+- Example: `20250905_143022_authentication_system.md`
+- Use current timestamp when creating new task files
+
+**Required Task File Headers:**
+```markdown
+# Feature: [FEATURE_NAME]
+
+**Assigned to**: AI Assistant  
+**Created**: [DATE]  
+**Status**: ⏳ In Progress / ✅ Completed / ❌ Failed  
+**Estimated Complexity**: Low / Medium / High  
+**Dependencies**: [List any dependencies or "None"]
+```
+
+**Required Task File Footers:**
+```markdown
+**Final Status**: ⏳ In Progress / ✅ Completed / ❌ Failed  
+**Completion Date**: [DATE or "N/A"]  
+**Commit Hash**: [COMMIT_HASH or "N/A"]
+```
 
 **Template Response:**
 ```
