@@ -1,13 +1,6 @@
 # How to Use or Ignore AI Workflow Instructions
 
-To let the AI assistant know whether to follow the wor**Template Respo📜 **Task His📜 **Task Hist📜 **Task History Review:**
-I've reviewed the existing completed tasks:
-- [Task 1]: [Brief summary and key patterns/decisions]
-- [Task 2]: [Brief summary and relevance to current task]
-- Key patterns used: [Technologies, approaches, architectural decisions]
-- Relevant constraints: [Any limitations or requirements from previous work]
-
-📋 **PROJECT_GUIDE.md Review:**
+To let the AI assistant know whether to follow the workflow in this file:
 I've reviewed the PROJECT_GUIDE.md requirements:
 - Tech stack alignment: [How this task aligns with React 18 + TypeScript + Vite + shadcn/ui]
 - Quality gates: [Relevant quality requirements for this task]
