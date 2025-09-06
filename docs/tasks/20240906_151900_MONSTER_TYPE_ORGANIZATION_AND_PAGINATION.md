@@ -146,6 +146,38 @@ const [searchParams, setSearchParams] = useState(() => {
 - Maintained all existing functionality (URL persistence, state management)
 - Build verification successful
 
+## Bug Fix Request (2024-09-06 16:00)
+**Issue**: Double API calls and pagination reset when clicking "Next" button
+**Root Cause**: useEffect dependency array includes `page`, causing infinite loop when page changes
+**Symptoms**: 
+- First API call: `page=2&limit=2` (correct)  
+- Second API call: `page=1&limit=2` (incorrect reset)
+- User cannot navigate to next page
+
+**Analysis**: 
+```typescript
+// Problematic code
+useEffect(() => {
+  if (page !== 1) {
+    setSearchParams(prev => ({ ...prev, page: 1 }))
+  }
+}, [debouncedSearch, page]) // ❌ 'page' dependency causes loop
+```
+
+**Solution**: Remove `page` from dependency array to only reset when search changes
+```typescript
+// Fixed code
+useEffect(() => {
+  setSearchParams(prev => ({ ...prev, page: 1 }))
+}, [debouncedSearch]) // ✅ Only when search changes
+```
+
+**Fix Status**: ✅ IMPLEMENTED
+- Removed `page` dependency from useEffect to prevent infinite loop
+- Simplified logic to always reset to page 1 when search changes
+- Build verification successful
+- Dev server running for testing at http://localhost:5173/
+
 ## Lessons Learned
 - Module-first approach improves code organization
 - URL parameter persistence enhances user experience

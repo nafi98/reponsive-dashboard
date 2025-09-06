@@ -101,10 +101,8 @@ export function MonsterTypePage() {
 
   // Reset to page 1 when search changes
   useEffect(() => {
-    if (page !== 1) {
-      setSearchParams(prev => ({ ...prev, page: 1 }))
-    }
-  }, [debouncedSearch, page])
+    setSearchParams(prev => ({ ...prev, page: 1 }))
+  }, [debouncedSearch])
 
   // Pagination handlers
   const totalPages = Math.ceil(totalData / limit)
