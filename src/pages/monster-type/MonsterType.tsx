@@ -7,9 +7,16 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { Skeleton } from '@/components/ui/skeleton'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
 
 // Types and services
-import type { MonsterType, MonsterTypeApiError } from '@/types/monsterType'
+import type { MonsterType, MonsterTypeApiError } from './types'
 import { fetchMonsterTypes } from '@/services/monsterTypeService'
 
 // Debounce hook for search
@@ -30,14 +37,35 @@ function useDebounce<T>(value: T, delay: number): T {
 }
 
 export function MonsterTypePage() {
+  // URL search params for persistence
+  const [searchParams, setSearchParams] = useState(() => {
+    const params = new URLSearchParams(window.location.search)
+    return {
+      search: params.get('search') || '',
+      page: parseInt(params.get('page') || '1'),
+      limit: parseInt(params.get('limit') || '10')
+    }
+  })
+
   // State management
   const [data, setData] = useState<MonsterType[]>([])
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [totalData, setTotalData] = useState(0)
-  const [search, setSearch] = useState('')
-  const [page, setPage] = useState(1)
-  const limit = 10
+
+  // Extract values from searchParams
+  const { search, page, limit } = searchParams
+
+  // Update URL when params change
+  useEffect(() => {
+    const params = new URLSearchParams()
+    if (search) params.set('search', search)
+    params.set('page', page.toString())
+    params.set('limit', limit.toString())
+    
+    const newUrl = `${window.location.pathname}?${params.toString()}`
+    window.history.replaceState({}, '', newUrl)
+  }, [search, page, limit])
 
   // Debounced search to avoid excessive API calls
   const debouncedSearch = useDebounce(search, 500)
@@ -74,7 +102,7 @@ export function MonsterTypePage() {
   // Reset to page 1 when search changes
   useEffect(() => {
     if (page !== 1) {
-      setPage(1)
+      setSearchParams(prev => ({ ...prev, page: 1 }))
     }
   }, [debouncedSearch, page])
 
@@ -85,14 +113,24 @@ export function MonsterTypePage() {
 
   const handlePreviousPage = () => {
     if (canGoPrevious) {
-      setPage(page - 1)
+      setSearchParams(prev => ({ ...prev, page: page - 1 }))
     }
   }
 
   const handleNextPage = () => {
     if (canGoNext) {
-      setPage(page + 1)
+      setSearchParams(prev => ({ ...prev, page: page + 1 }))
     }
+  }
+
+  // Search handler
+  const handleSearchChange = (value: string) => {
+    setSearchParams(prev => ({ ...prev, search: value, page: 1 }))
+  }
+
+  // Limit change handler
+  const handleLimitChange = (value: string) => {
+    setSearchParams(prev => ({ ...prev, limit: parseInt(value), page: 1 }))
   }
 
   // Loading skeleton component
@@ -190,7 +228,7 @@ export function MonsterTypePage() {
           <Input
             placeholder="Search monster types..."
             value={search}
-            onChange={(e) => setSearch(e.target.value)}
+            onChange={(e) => handleSearchChange(e.target.value)}
             className="pl-10"
           />
         </div>
@@ -263,8 +301,22 @@ export function MonsterTypePage() {
       {/* Pagination */}
       {!loading && !error && data.length > 0 && (
         <div className="flex items-center justify-between">
-          <div className="text-sm text-muted-foreground">
-            Showing {((page - 1) * limit) + 1} to {Math.min(page * limit, totalData)} of {totalData} results
+          <div className="flex items-center space-x-2">
+            <span className="text-sm text-muted-foreground">Show:</span>
+            <Select value={limit.toString()} onValueChange={handleLimitChange}>
+              <SelectTrigger className="w-20">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="1">1</SelectItem>
+                <SelectItem value="2">2</SelectItem>
+                <SelectItem value="10">10</SelectItem>
+                <SelectItem value="25">25</SelectItem>
+                <SelectItem value="50">50</SelectItem>
+                <SelectItem value="100">100</SelectItem>
+              </SelectContent>
+            </Select>
+            <span className="text-sm text-muted-foreground">per page</span>
           </div>
           <div className="flex items-center space-x-2">
             <Button
