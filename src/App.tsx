@@ -2,7 +2,7 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 import { Login, Register, AuthGuard } from './pages/auth'
 import DashboardLayout from './layouts/DashboardLayout'
 import Dashboard from './pages/dashboard/Dashboard'
-import MonsterType from './pages/monster-type/MonsterType'
+import MonsterTypePage from './pages/monster-type/MonsterType'
 import BaseType from './pages/base-type/BaseType'
 import Monster from './pages/monster/Monster'
 
@@ -24,7 +24,7 @@ function App() {
           }
         >
           <Route index element={<Dashboard />} />
-          <Route path="monster-type" element={<MonsterType />} />
+          <Route path="monster-type" element={<MonsterTypePage />} />
           <Route path="base-type" element={<BaseType />} />
           <Route path="monster" element={<Monster />} />
         </Route>
