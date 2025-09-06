@@ -1,7 +1,10 @@
 import axios from 'axios'
 import type { MonsterTypeResponse, MonsterTypeSearchParams, MonsterTypeApiError } from '@/types/monsterType'
 
-const BASE_URL = 'https://pokedex.nafifurqon.com'
+// Use proxy path for development (configured in vite.config.ts)
+// In development: /api/* -> https://pokedex.nafifurqon.com/*
+// In production: you'll need to configure CORS on the API server
+const BASE_URL = import.meta.env.DEV ? '/api' : 'https://pokedex.nafifurqon.com'
 
 // Create axios instance for monster type API
 const monsterTypeApi = axios.create({
