@@ -18,3 +18,7 @@ export interface MonsterTypeApiError {
   message: string
   status?: number
 }
+
+export interface CreateMonsterTypeDto {
+  name: string
+}

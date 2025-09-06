@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from 'react'
 import { Search, ChevronLeft, ChevronRight, AlertCircle } from 'lucide-react'
+import { useNavigate } from 'react-router-dom'
 
 // shadcn/ui components
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
@@ -206,6 +207,10 @@ export function MonsterTypePage() {
     </div>
   )
 
+  const navigate = useNavigate()
+
+  const handleAdd = () => navigate('/dashboard/monster-type/create')
+
   return (
     <div className="space-y-6">
       {/* Header */}
@@ -216,7 +221,7 @@ export function MonsterTypePage() {
             Manage different types of monsters in the system
           </p>
         </div>
-        <Button>Add Monster Type</Button>
+  <Button onClick={handleAdd}>Add Monster Type</Button>
       </div>
 
       {/* Search */}
@@ -253,15 +258,15 @@ export function MonsterTypePage() {
                 </TableHeader>
                 <TableBody>
                   {data.map((monsterType) => (
-                    <TableRow key={monsterType.id}>
+                    <TableRow key={monsterType.id} className="hover:cursor-pointer" onClick={() => navigate(`/dashboard/monster-type/${monsterType.id}`)}>
                       <TableCell className="font-medium">
                         {monsterType.name}
                       </TableCell>
                       <TableCell className="text-right space-x-2">
-                        <Button variant="outline" size="sm">
+                        <Button variant="outline" size="sm" onClick={(e) => { e.stopPropagation(); navigate(`/dashboard/monster-type/${monsterType.id}/edit`) }}>
                           Edit
                         </Button>
-                        <Button variant="destructive" size="sm">
+                        <Button variant="destructive" size="sm" onClick={(e) => { e.stopPropagation(); /* TODO: delete */ }}>
                           Delete
                         </Button>
                       </TableCell>

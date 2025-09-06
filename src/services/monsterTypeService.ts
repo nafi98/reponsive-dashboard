@@ -52,3 +52,33 @@ export const fetchMonsterTypes = async (params: MonsterTypeSearchParams): Promis
 }
 
 export default monsterTypeApi
+
+// Create a new monster type
+export const createMonsterType = async (payload: { name: string }) => {
+  try {
+    const response = await monsterTypeApi.post('/monster-types', payload)
+    return response.data
+  } catch (error) {
+    throw error as MonsterTypeApiError
+  }
+}
+
+// Fetch single monster type by id
+export const fetchMonsterTypeById = async (id: string) => {
+  try {
+    const response = await monsterTypeApi.get(`/monster-types/${id}`)
+    return response.data
+  } catch (error) {
+    throw error as MonsterTypeApiError
+  }
+}
+
+// Update monster type
+export const updateMonsterType = async (id: string, payload: { name: string }) => {
+  try {
+    const response = await monsterTypeApi.put(`/monster-types/${id}`, payload)
+    return response.data
+  } catch (error) {
+    throw error as MonsterTypeApiError
+  }
+}
