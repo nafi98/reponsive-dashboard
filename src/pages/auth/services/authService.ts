@@ -1,5 +1,6 @@
 import axios from 'axios'
 import type { AxiosResponse } from 'axios'
+import apiClient from '@/services/apiClient'
 import type {
   RegisterRequest,
   RegisterResponse,
@@ -9,19 +10,7 @@ import type {
   User,
 } from '../types'
 
-// Base API configuration
-const API_BASE_URL = import.meta.env.DEV ? '/api' : 'https://pokedex.nafifurqon.com'
-
-// Create axios instance
-const apiClient = axios.create({
-  baseURL: API_BASE_URL,
-  headers: {
-    'Content-Type': 'application/json',
-    'accept': 'application/json',
-  },
-})
-
-// Auth API Service
+// Auth API Service (uses shared apiClient)
 export class AuthService {
   /**
    * Register a new user
