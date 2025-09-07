@@ -18,14 +18,14 @@ export function DialogPortal({ children, className, ...props }: React.PropsWithC
 }
 
 export function DialogOverlay(props: React.ComponentProps<typeof DialogPrimitive.Overlay>) {
-  return <DialogPrimitive.Overlay className="fixed inset-0 bg-black/50 backdrop-blur-sm" {...props} />
+  return <DialogPrimitive.Overlay className="fixed inset-0 bg-black/50 backdrop-blur-sm z-40" {...props} />
 }
 
 export function DialogContent({ className, children, ...props }: React.ComponentProps<typeof DialogPrimitive.Content>) {
   return (
     <DialogPortal>
       <DialogOverlay />
-      <DialogPrimitive.Content className={cn('bg-popover rounded-lg shadow-lg w-full sm:max-w-lg p-6', className)} {...props}>
+      <DialogPrimitive.Content className={cn('relative z-50 bg-popover rounded-lg shadow-lg w-full sm:max-w-lg p-6', className)} {...props}>
         {children}
         <DialogPrimitive.Close className="absolute right-4 top-4 inline-flex items-center justify-center rounded-sm opacity-70 hover:opacity-100">
           <X className="h-4 w-4" />
