@@ -23,6 +23,7 @@ Add dedicated full-page Create / Detail / Edit pages for Monster Type.
 - [x] Edit page accessible at `/dashboard/monster-type/:id/edit`
 - [x] Types and service functions added
  - [x] Create and Edit pages include a Back button to return to the list
+ - [x] Edit page uses PATCH for updates and shows a success/error toast
 
 ## Notes
 - Uses project conventions: shadcn/ui components, module-first types, React Router routes under `/dashboard`

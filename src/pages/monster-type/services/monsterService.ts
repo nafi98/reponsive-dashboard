@@ -41,7 +41,8 @@ export const fetchMonsterTypeById = async (id: string) => {
 
 export const updateMonsterType = async (id: string, payload: { name: string }) => {
   try {
-    const response = await apiClient.put(`/monster-types/${id}`, payload)
+    // Use PATCH for partial updates (matches API contract)
+    const response = await apiClient.patch(`/monster-types/${id}`, payload)
     return response.data
   } catch (error) {
     throw error as MonsterTypeApiError

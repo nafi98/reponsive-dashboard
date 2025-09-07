@@ -8,6 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import { fetchMonsterTypeById, updateMonsterType } from './services/monsterService'
+import { useToast } from '@/components/ui/toast'
 import type { MonsterType } from './types'
 
 const schema = z.object({
@@ -24,6 +25,8 @@ export default function EditMonsterTypePage() {
   const { register, handleSubmit, reset, formState: { errors } } = useForm<EditForm>({
     resolver: zodResolver(schema),
   })
+  const { toast } = useToast()
+  const [submitting, setSubmitting] = useState(false)
 
   useEffect(() => {
     if (!id) return
@@ -35,11 +38,16 @@ export default function EditMonsterTypePage() {
 
   const onSubmit = async (values: Partial<MonsterType>) => {
     if (!id) return
+    setSubmitting(true)
     try {
-      await updateMonsterType(id, { name: values.name as string })
+      const updated = await updateMonsterType(id, { name: values.name as string })
+      toast({ title: 'Saved', description: `${updated.name} updated.` })
       navigate(`/dashboard/monster-type/${id}`)
-    } catch {
-      // ignore for now; could show toast or set error state
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : 'Failed to update'
+      toast({ title: 'Error', description: message })
+    } finally {
+      setSubmitting(false)
     }
   }
 
@@ -60,7 +68,7 @@ export default function EditMonsterTypePage() {
             </div>
             <div className="flex items-center justify-end space-x-2">
               <Button type="button" variant="ghost" onClick={() => navigate('/dashboard/monster-type')}>Back</Button>
-              <Button type="submit">Save</Button>
+              <Button type="submit" disabled={submitting}>{submitting ? 'Saving...' : 'Save'}</Button>
             </div>
           </form>
         </CardContent>
