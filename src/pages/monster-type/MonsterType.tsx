@@ -397,7 +397,7 @@ export function MonsterTypePage() {
       )}
 
       {/* Delete confirmation dialog (single controlled instance) */}
-      <Dialog>
+  <Dialog open={!!deleteTarget} onOpenChange={(open: boolean) => { if (!open) setDeleteTarget(null) }}>
         {/* open is controlled by whether deleteTarget is set */}
         <DialogContent>
           <DialogHeader>
