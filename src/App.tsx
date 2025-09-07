@@ -1,4 +1,5 @@
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom'
+import ToastProvider from '@/components/ui/toast'
 import { Login, Register, AuthGuard } from './pages/auth'
 import DashboardLayout from './layouts/DashboardLayout'
 import Dashboard from './pages/dashboard/Dashboard'
@@ -11,7 +12,8 @@ import Monster from './pages/monster/Monster'
 
 function App() {
   return (
-    <Router>
+    <ToastProvider>
+      <Router>
       <Routes>
         {/* Public routes */}
         <Route path="/auth/login" element={<Login />} />
@@ -39,7 +41,8 @@ function App() {
         <Route path="/" element={<Navigate to="/dashboard" replace />} />
         <Route path="*" element={<Navigate to="/dashboard" replace />} />
       </Routes>
-    </Router>
+      </Router>
+    </ToastProvider>
   )
 }
 

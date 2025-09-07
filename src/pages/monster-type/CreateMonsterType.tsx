@@ -8,8 +8,9 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 
+import { useToast } from '@/components/ui/toast'
 import type { CreateMonsterTypeDto } from './types'
-import { createMonsterType } from './service'
+import { createMonsterType } from './services/monsterService'
 
 const schema = z.object({
   name: z.string().min(1, 'Name is required')
@@ -17,12 +18,7 @@ const schema = z.object({
 
 export default function CreateMonsterTypePage() {
   const navigate = useNavigate()
-  // use project toast if available; fallback to window.alert
-  const toast = (opts: { title?: string; description?: string }) => {
-    if (typeof window !== 'undefined') {
-      window.alert(`${opts.title ? opts.title + ': ' : ''}${opts.description || ''}`)
-    }
-  }
+  const { toast } = useToast()
   const [submitting, setSubmitting] = useState(false)
 
   const { register, handleSubmit, formState: { errors } } = useForm<CreateMonsterTypeDto>({

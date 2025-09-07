@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
-import { fetchMonsterTypeById } from './service'
+import { fetchMonsterTypeById } from './services/monsterService'
 import type { MonsterType } from './types'
 
 export default function MonsterTypeDetailPage() {

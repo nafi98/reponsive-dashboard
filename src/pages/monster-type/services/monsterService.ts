@@ -1,4 +1,4 @@
-import type { MonsterTypeResponse, MonsterTypeSearchParams, MonsterTypeApiError } from './types'
+import type { MonsterTypeResponse, MonsterTypeSearchParams, MonsterTypeApiError } from '../types'
 import { apiClient } from '@/services/apiClient'
 
 // Response interceptor is handled globally if needed; keep module simple
