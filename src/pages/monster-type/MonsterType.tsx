@@ -18,7 +18,7 @@ import {
 
 // Types and services
 import type { MonsterType, MonsterTypeApiError } from './types'
-import { fetchMonsterTypes } from '@/services/monsterTypeService'
+import { fetchMonsterTypes } from './service'
 
 // Debounce hook for search
 function useDebounce<T>(value: T, delay: number): T {

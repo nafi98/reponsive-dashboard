@@ -7,7 +7,7 @@ import * as z from 'zod'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
-import { fetchMonsterTypeById, updateMonsterType } from '@/services/monsterTypeService'
+import { fetchMonsterTypeById, updateMonsterType } from './service'
 import type { MonsterType } from './types'
 
 const schema = z.object({

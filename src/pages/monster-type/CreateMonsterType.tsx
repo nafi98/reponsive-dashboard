@@ -9,7 +9,7 @@ import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 
 import type { CreateMonsterTypeDto } from './types'
-import { createMonsterType } from '@/services/monsterTypeService'
+import { createMonsterType } from './service'
 
 const schema = z.object({
   name: z.string().min(1, 'Name is required')

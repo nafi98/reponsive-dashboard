@@ -1,22 +1,3 @@
-// Monster Type related TypeScript interfaces and types
-
-export interface MonsterType {
-  id: string
-  name: string
-}
-
-export interface MonsterTypeResponse {
-  data: MonsterType[]
-  total_data: number
-}
-
-export interface MonsterTypeSearchParams {
-  search?: string
-  page: number
-  limit: number
-}
-
-export interface MonsterTypeApiError {
-  message: string
-  status?: number
-}
+// Deprecated global monster type types.
+// The module-scoped types now live in `src/pages/monster-type/types.ts`.
+export type { MonsterType, MonsterTypeResponse, MonsterTypeSearchParams, MonsterTypeApiError } from '@/pages/monster-type/types'
