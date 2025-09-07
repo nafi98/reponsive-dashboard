@@ -49,6 +49,15 @@ export const updateMonsterType = async (id: string, payload: { name: string }) =
   }
 }
 
+export const deleteMonsterType = async (id: string) => {
+  try {
+    const response = await apiClient.delete(`/monster-types/${id}`)
+    return response.data
+  } catch (error) {
+    throw error as MonsterTypeApiError
+  }
+}
+
 export default {
   fetchMonsterTypes,
   createMonsterType,

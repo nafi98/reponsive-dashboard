@@ -6,6 +6,7 @@ import { useNavigate } from 'react-router-dom'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/components/ui/dialog'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { Skeleton } from '@/components/ui/skeleton'
 import {
@@ -18,7 +19,8 @@ import {
 
 // Types and services
 import type { MonsterType, MonsterTypeApiError } from './types'
-import { fetchMonsterTypes } from './services/monsterService'
+import { fetchMonsterTypes, deleteMonsterType } from './services/monsterService'
+import { useToast } from '@/components/ui/toast'
 
 // Debounce hook for search
 function useDebounce<T>(value: T, delay: number): T {
@@ -44,7 +46,7 @@ export function MonsterTypePage() {
     return {
       search: params.get('search') || '',
       page: parseInt(params.get('page') || '1'),
-      limit: parseInt(params.get('limit') || '10')
+      limit: parseInt(params.get('limit') || '5')
     }
   })
 
@@ -131,6 +133,11 @@ export function MonsterTypePage() {
   const handleLimitChange = (value: string) => {
     setSearchParams(prev => ({ ...prev, limit: parseInt(value), page: 1 }))
   }
+
+  // Delete dialog state
+  const [deleteTarget, setDeleteTarget] = useState<MonsterType | null>(null)
+  const [deleting, setDeleting] = useState(false)
+  const { toast } = useToast()
 
   // Loading skeleton component
   const LoadingSkeleton = () => (
@@ -266,9 +273,39 @@ export function MonsterTypePage() {
                         <Button variant="outline" size="sm" onClick={(e) => { e.stopPropagation(); navigate(`/dashboard/monster-type/${monsterType.id}/edit`) }}>
                           Edit
                         </Button>
-                        <Button variant="destructive" size="sm" onClick={(e) => { e.stopPropagation(); /* TODO: delete */ }}>
-                          Delete
-                        </Button>
+                        <Dialog>
+                          <DialogTrigger asChild>
+                            <Button variant="destructive" size="sm" onClick={(e) => { e.stopPropagation(); setDeleteTarget(monsterType) }}>
+                              Delete
+                            </Button>
+                          </DialogTrigger>
+                          <DialogContent>
+                            <DialogHeader>
+                              <DialogTitle>Delete Monster Type</DialogTitle>
+                              <DialogDescription>Are you sure you want to delete "{monsterType.name}"? This action cannot be undone.</DialogDescription>
+                            </DialogHeader>
+                            <DialogFooter>
+                              <div className="flex items-center justify-end space-x-2">
+                                <Button variant="ghost" onClick={() => setDeleteTarget(null)}>Cancel</Button>
+                                <Button variant="destructive" onClick={async () => {
+                                  if (!deleteTarget) return
+                                  setDeleting(true)
+                                  try {
+                                    const res = await deleteMonsterType(deleteTarget.id)
+                                    toast({ title: 'Deleted', description: `${res.name} removed.` })
+                                    setDeleteTarget(null)
+                                    fetchData()
+                                  } catch (err: unknown) {
+                                    const message = err instanceof Error ? err.message : 'Failed to delete'
+                                    toast({ title: 'Error', description: message })
+                                  } finally {
+                                    setDeleting(false)
+                                  }
+                                }}>{deleting ? 'Deleting...' : 'Delete'}</Button>
+                              </div>
+                            </DialogFooter>
+                          </DialogContent>
+                        </Dialog>
                       </TableCell>
                     </TableRow>
                   ))}
@@ -287,12 +324,42 @@ export function MonsterTypePage() {
                 </CardHeader>
                 <CardContent className="space-y-2">
                   <div className="flex gap-2">
-                    <Button variant="outline" size="sm">
+                    <Button variant="outline" size="sm" onClick={() => navigate(`/dashboard/monster-type/${monsterType.id}/edit`)}>
                       Edit
                     </Button>
-                    <Button variant="destructive" size="sm">
-                      Delete
-                    </Button>
+                    <Dialog>
+                      <DialogTrigger asChild>
+                        <Button variant="destructive" size="sm" onClick={() => setDeleteTarget(monsterType)}>
+                          Delete
+                        </Button>
+                      </DialogTrigger>
+                      <DialogContent>
+                        <DialogHeader>
+                          <DialogTitle>Delete Monster Type</DialogTitle>
+                          <DialogDescription>Are you sure you want to delete "{monsterType.name}"? This action cannot be undone.</DialogDescription>
+                        </DialogHeader>
+                        <DialogFooter>
+                          <div className="flex items-center justify-end space-x-2">
+                            <Button variant="ghost" onClick={() => setDeleteTarget(null)}>Cancel</Button>
+                            <Button variant="destructive" onClick={async () => {
+                              if (!deleteTarget) return
+                              setDeleting(true)
+                              try {
+                                const res = await deleteMonsterType(deleteTarget.id)
+                                toast({ title: 'Deleted', description: `${res.name} removed.` })
+                                setDeleteTarget(null)
+                                fetchData()
+                              } catch (err: unknown) {
+                                const message = err instanceof Error ? err.message : 'Failed to delete'
+                                toast({ title: 'Error', description: message })
+                              } finally {
+                                setDeleting(false)
+                              }
+                            }}>{deleting ? 'Deleting...' : 'Delete'}</Button>
+                          </div>
+                        </DialogFooter>
+                      </DialogContent>
+                    </Dialog>
                   </div>
                 </CardContent>
               </Card>
@@ -354,9 +421,7 @@ export function MonsterTypePage() {
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="1">1</SelectItem>
-                  <SelectItem value="2">2</SelectItem>
-                  <SelectItem value="10">10</SelectItem>
+                  <SelectItem value="5">5</SelectItem>
                   <SelectItem value="25">25</SelectItem>
                   <SelectItem value="50">50</SelectItem>
                   <SelectItem value="100">100</SelectItem>
