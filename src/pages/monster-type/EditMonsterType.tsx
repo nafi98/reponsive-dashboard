@@ -58,7 +58,8 @@ export default function EditMonsterTypePage() {
               <Input {...register('name')} />
               {errors.name && <p className="text-sm text-destructive">{errors.name.message}</p>}
             </div>
-            <div className="flex items-center justify-end">
+            <div className="flex items-center justify-end space-x-2">
+              <Button type="button" variant="ghost" onClick={() => navigate('/dashboard/monster-type')}>Back</Button>
               <Button type="submit">Save</Button>
             </div>
           </form>
