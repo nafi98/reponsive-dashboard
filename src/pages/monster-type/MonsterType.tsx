@@ -6,7 +6,7 @@ import { useNavigate } from 'react-router-dom'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/components/ui/dialog'
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/components/ui/dialog'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { Skeleton } from '@/components/ui/skeleton'
 import {
@@ -273,39 +273,9 @@ export function MonsterTypePage() {
                         <Button variant="outline" size="sm" onClick={(e) => { e.stopPropagation(); navigate(`/dashboard/monster-type/${monsterType.id}/edit`) }}>
                           Edit
                         </Button>
-                        <Dialog>
-                          <DialogTrigger asChild>
-                            <Button variant="destructive" size="sm" onClick={(e) => { e.stopPropagation(); setDeleteTarget(monsterType) }}>
-                              Delete
-                            </Button>
-                          </DialogTrigger>
-                          <DialogContent>
-                            <DialogHeader>
-                              <DialogTitle>Delete Monster Type</DialogTitle>
-                              <DialogDescription>Are you sure you want to delete "{monsterType.name}"? This action cannot be undone.</DialogDescription>
-                            </DialogHeader>
-                            <DialogFooter>
-                              <div className="flex items-center justify-end space-x-2">
-                                <Button variant="ghost" onClick={() => setDeleteTarget(null)}>Cancel</Button>
-                                <Button variant="destructive" onClick={async () => {
-                                  if (!deleteTarget) return
-                                  setDeleting(true)
-                                  try {
-                                    const res = await deleteMonsterType(deleteTarget.id)
-                                    toast({ title: 'Deleted', description: `${res.name} removed.` })
-                                    setDeleteTarget(null)
-                                    fetchData()
-                                  } catch (err: unknown) {
-                                    const message = err instanceof Error ? err.message : 'Failed to delete'
-                                    toast({ title: 'Error', description: message })
-                                  } finally {
-                                    setDeleting(false)
-                                  }
-                                }}>{deleting ? 'Deleting...' : 'Delete'}</Button>
-                              </div>
-                            </DialogFooter>
-                          </DialogContent>
-                        </Dialog>
+                        <Button variant="destructive" size="sm" onClick={(e) => { e.stopPropagation(); setDeleteTarget(monsterType) }}>
+                          Delete
+                        </Button>
                       </TableCell>
                     </TableRow>
                   ))}
@@ -327,39 +297,9 @@ export function MonsterTypePage() {
                     <Button variant="outline" size="sm" onClick={() => navigate(`/dashboard/monster-type/${monsterType.id}/edit`)}>
                       Edit
                     </Button>
-                    <Dialog>
-                      <DialogTrigger asChild>
-                        <Button variant="destructive" size="sm" onClick={() => setDeleteTarget(monsterType)}>
-                          Delete
-                        </Button>
-                      </DialogTrigger>
-                      <DialogContent>
-                        <DialogHeader>
-                          <DialogTitle>Delete Monster Type</DialogTitle>
-                          <DialogDescription>Are you sure you want to delete "{monsterType.name}"? This action cannot be undone.</DialogDescription>
-                        </DialogHeader>
-                        <DialogFooter>
-                          <div className="flex items-center justify-end space-x-2">
-                            <Button variant="ghost" onClick={() => setDeleteTarget(null)}>Cancel</Button>
-                            <Button variant="destructive" onClick={async () => {
-                              if (!deleteTarget) return
-                              setDeleting(true)
-                              try {
-                                const res = await deleteMonsterType(deleteTarget.id)
-                                toast({ title: 'Deleted', description: `${res.name} removed.` })
-                                setDeleteTarget(null)
-                                fetchData()
-                              } catch (err: unknown) {
-                                const message = err instanceof Error ? err.message : 'Failed to delete'
-                                toast({ title: 'Error', description: message })
-                              } finally {
-                                setDeleting(false)
-                              }
-                            }}>{deleting ? 'Deleting...' : 'Delete'}</Button>
-                          </div>
-                        </DialogFooter>
-                      </DialogContent>
-                    </Dialog>
+                    <Button variant="destructive" size="sm" onClick={() => setDeleteTarget(monsterType)}>
+                      Delete
+                    </Button>
                   </div>
                 </CardContent>
               </Card>
@@ -455,6 +395,39 @@ export function MonsterTypePage() {
           </div>
         </>
       )}
+
+      {/* Delete confirmation dialog (single controlled instance) */}
+      <Dialog>
+        {/* open is controlled by whether deleteTarget is set */}
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Delete Monster Type</DialogTitle>
+            <DialogDescription>
+              Are you sure you want to delete "{deleteTarget?.name}"? This action cannot be undone.
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <div className="flex items-center justify-end space-x-2">
+              <Button variant="ghost" onClick={() => setDeleteTarget(null)}>Cancel</Button>
+              <Button variant="destructive" onClick={async () => {
+                if (!deleteTarget) return
+                setDeleting(true)
+                try {
+                  const res = await deleteMonsterType(deleteTarget.id)
+                  toast({ title: 'Deleted', description: `${res.name} removed.` })
+                  setDeleteTarget(null)
+                  fetchData()
+                } catch (err: unknown) {
+                  const message = err instanceof Error ? err.message : 'Failed to delete'
+                  toast({ title: 'Error', description: message })
+                } finally {
+                  setDeleting(false)
+                }
+              }}>{deleting ? 'Deleting...' : 'Delete'}</Button>
+            </div>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   )
 }
