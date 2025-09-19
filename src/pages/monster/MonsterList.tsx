@@ -359,7 +359,7 @@ export function MonsterList() {
           </div>
 
           {/* Pagination */}
-          {totalPages > 1 && (
+          {(
             <div className="flex justify-center gap-2 mt-6">
               <Button
                 variant="outline"

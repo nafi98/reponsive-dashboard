@@ -54,10 +54,10 @@ export function EditMonsterPage() {
       description: '',
       baseType: '',
       monsterTypes: [],
-      hp: 1,
-      attack: 1,
-      def: 1,
-      speed: 1,
+      hp: 0,
+      attack: 0,
+      def: 0,
+      speed: 0,
     },
   })
 
@@ -374,9 +374,9 @@ export function EditMonsterPage() {
                       <FormControl>
                         <Input
                           type="number"
-                          min="1"
+                          min="0"
                           {...field}
-                          onChange={(e) => field.onChange(parseInt(e.target.value) || 1)}
+                          onChange={(e) => field.onChange(parseInt(e.target.value))}
                         />
                       </FormControl>
                       <FormMessage />
@@ -393,9 +393,9 @@ export function EditMonsterPage() {
                       <FormControl>
                         <Input
                           type="number"
-                          min="1"
+                          min="0"
                           {...field}
-                          onChange={(e) => field.onChange(parseInt(e.target.value) || 1)}
+                          onChange={(e) => field.onChange(parseInt(e.target.value))}
                         />
                       </FormControl>
                       <FormMessage />
@@ -412,9 +412,9 @@ export function EditMonsterPage() {
                       <FormControl>
                         <Input
                           type="number"
-                          min="1"
+                          min="0"
                           {...field}
-                          onChange={(e) => field.onChange(parseInt(e.target.value) || 1)}
+                          onChange={(e) => field.onChange(parseInt(e.target.value))}
                         />
                       </FormControl>
                       <FormMessage />
@@ -431,9 +431,9 @@ export function EditMonsterPage() {
                       <FormControl>
                         <Input
                           type="number"
-                          min="1"
+                          min="0"
                           {...field}
-                          onChange={(e) => field.onChange(parseInt(e.target.value) || 1)}
+                          onChange={(e) => field.onChange(parseInt(e.target.value))}
                         />
                       </FormControl>
                       <FormMessage />
@@ -446,12 +446,12 @@ export function EditMonsterPage() {
               <div className="mt-6 p-4 bg-muted rounded-lg">
                 <div className="text-sm font-medium mb-2">Stats Summary</div>
                 <div className="grid grid-cols-2 md:grid-cols-5 gap-2 text-sm">
-                  <div>HP: {form.watch('hp')}</div>
-                  <div>ATK: {form.watch('attack')}</div>
-                  <div>DEF: {form.watch('def')}</div>
-                  <div>SPD: {form.watch('speed')}</div>
+                  <div>HP: {form.watch('hp') || 0}</div>
+                  <div>ATK: {form.watch('attack') || 0}</div>
+                  <div>DEF: {form.watch('def') || 0}</div>
+                  <div>SPD: {form.watch('speed') || 0}</div>
                   <div className="font-medium">
-                    Total: {form.watch('hp') + form.watch('attack') + form.watch('def') + form.watch('speed')}
+                    Total: {form.watch('hp') + form.watch('attack') + form.watch('def') + form.watch('speed') || 0}
                   </div>
                 </div>
               </div>
