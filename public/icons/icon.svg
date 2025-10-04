@@ -1,0 +1,42 @@
+<!-- Simple Monster Dashboard Icon SVG -->
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#4F46E5;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#7C3AED;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="512" height="512" rx="64" fill="url(#bgGradient)"/>
+  
+  <!-- Monster Icon -->
+  <g transform="translate(128, 128)">
+    <!-- Body -->
+    <ellipse cx="128" cy="180" rx="100" ry="80" fill="#FFD700"/>
+    
+    <!-- Head -->
+    <circle cx="128" cy="100" r="70" fill="#FFD700"/>
+    
+    <!-- Eyes -->
+    <circle cx="105" cy="85" r="12" fill="#000"/>
+    <circle cx="151" cy="85" r="12" fill="#000"/>
+    <circle cx="108" cy="82" r="4" fill="#FFF"/>
+    <circle cx="154" cy="82" r="4" fill="#FFF"/>
+    
+    <!-- Mouth -->
+    <path d="M 105 110 Q 128 125 151 110" stroke="#000" stroke-width="3" fill="none"/>
+    
+    <!-- Arms -->
+    <ellipse cx="65" cy="150" rx="25" ry="40" fill="#FFD700"/>
+    <ellipse cx="191" cy="150" rx="25" ry="40" fill="#FFD700"/>
+    
+    <!-- Legs -->
+    <ellipse cx="95" cy="240" rx="20" ry="35" fill="#FFD700"/>
+    <ellipse cx="161" cy="240" rx="20" ry="35" fill="#FFD700"/>
+  </g>
+  
+  <!-- Text -->
+  <text x="256" y="420" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="36" font-weight="bold">MONSTER</text>
+  <text x="256" y="460" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="24">DASHBOARD</text>
+</svg>

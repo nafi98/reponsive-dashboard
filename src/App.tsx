@@ -1,5 +1,6 @@
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom'
 import ToastProvider from '@/components/ui/toast'
+import { PWAInstallPrompt } from '@/components/PWAInstallPrompt'
 import { Login, Register, AuthGuard } from './pages/auth'
 import DashboardLayout from './layouts/DashboardLayout'
 import Dashboard from './pages/dashboard/Dashboard'
@@ -47,6 +48,7 @@ function App() {
         <Route path="/" element={<Navigate to="/dashboard" replace />} />
         <Route path="*" element={<Navigate to="/dashboard" replace />} />
       </Routes>
+      <PWAInstallPrompt />
       </Router>
     </ToastProvider>
   )
