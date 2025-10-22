@@ -10,6 +10,7 @@ import MonsterTypeDetailPage from './pages/monster-type/MonsterTypeDetail'
 import EditMonsterTypePage from './pages/monster-type/EditMonsterType'
 import { BaseTypePage, BaseTypeDetail, CreateBaseType, EditBaseType } from './pages/base-type'
 import { MonsterPage, MonsterDetailPage, CreateMonsterPage, EditMonsterPage } from './pages/monster'
+import { MaintenancePage, CreateMaintenancePage, EditMaintenancePage, MaintenanceDetailPage } from './pages/maintenance'
 
 function App() {
   return (
@@ -42,6 +43,10 @@ function App() {
           <Route path="monster/create" element={<CreateMonsterPage />} />
           <Route path="monster/:id" element={<MonsterDetailPage />} />
           <Route path="monster/:id/edit" element={<EditMonsterPage />} />
+          <Route path="maintenance" element={<MaintenancePage />} />
+          <Route path="maintenance/create" element={<CreateMaintenancePage />} />
+          <Route path="maintenance/:id" element={<MaintenanceDetailPage />} />
+          <Route path="maintenance/:id/edit" element={<EditMaintenancePage />} />
         </Route>
         
         {/* Default redirects */}

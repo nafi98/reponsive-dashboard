@@ -3,7 +3,8 @@ import {
   Home, 
   Zap, 
   Settings, 
-  Package
+  Package,
+  Wrench
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
@@ -36,6 +37,11 @@ const navigationItems = [
     title: 'Monster',
     href: '/dashboard/monster',
     icon: Package,
+  },
+  {
+    title: 'Maintenance',
+    href: '/dashboard/maintenance',
+    icon: Wrench,
   },
 ]
 
